@@ -416,6 +416,20 @@ b,strong,h1,h2,h3{font-weight:400}
 @media (min-width:640px){.sheet{border-radius:10px}}
 @media (max-width:420px){.p-hero h1{font-size:34px}.p-hero .hero{width:96px;height:96px}}
 
+/* ---------- Home, cleaner: both headline lines the same size and centred, search only, options behind a small arrow ---------- */
+.hero-text{align-items:center;text-align:center;gap:10px;margin-bottom:14px}
+.hero-text .en,.hero-text .he{font-size:34px;line-height:1.14;text-align:center}
+.hero-text .he{letter-spacing:-.01em}
+.search{margin-inline:auto;width:100%}
+.opts{align-self:center;width:100%;max-width:760px;text-align:center}
+.opts summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);padding:6px 10px;border-radius:4px}
+.opts summary::-webkit-details-marker{display:none}
+.opts summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.opts[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.opts summary:hover{color:var(--ink)}
+.home-main .opts .row{justify-content:center;margin-top:12px}
+@media (min-width:760px){.hero-text .en,.hero-text .he{font-size:56px}}
+
 /* ---------- Leaflet core (inlined stylesheet) ---------- */
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
 .leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;font-family:var(--font)}
@@ -489,19 +503,19 @@ b,strong,h1,h2,h3{font-weight:400}
         <textarea id="q" rows="1" autocomplete="off" aria-label="ספרו במילים שלכם מה אתם מחפשים" placeholder="אני מחפשת מטפלת לדיכאון באזור זכרון יעקב"></textarea>
         <button class="go" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>חיפוש</span></button>
       </form>
-      <p class="hint">כותבים חופשי, במילים שלכם. אנחנו נמצא מי שמתאים.</p>
-
-      <div class="row" role="group" aria-label="לאיזה גיל">
+      <details class="opts">
+        <summary>אפשרויות חיפוש</summary>
+        <div class="row" role="group" aria-label="לאיזה גיל">
         <span class="lbl">לאיזה גיל?</span>
         <button class="chip age" aria-pressed="false">6–10</button>
         <button class="chip age" aria-pressed="false">10–18</button>
       </div>
-
-      <div class="row" aria-label="דוגמאות לחיפוש">
+        <div class="row" aria-label="דוגמאות לחיפוש">
         <button class="chip sug">הבת שלי בת 14 ולא רוצה ללכת לבית הספר</button>
         <button class="chip sug">הדרכת הורים להתפרצויות זעם</button>
         <button class="chip sug">חרדה לפני מבחנים</button>
       </div>
+      </details>
 
       <img class="hero-band" src="hero-band.jpg" alt="כורסה, ספר פתוח ומשקפיים באור טבעי">
 
